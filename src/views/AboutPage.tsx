@@ -1,4 +1,4 @@
-import { HeartHandshake, Target, Eye, Phone, Mail, MapPin } from 'lucide-react'
+import { HeartHandshake, Target, Eye, Phone, MapPin } from 'lucide-react'
 
 export function AboutPage() {
   return (
@@ -12,7 +12,7 @@ export function AboutPage() {
             Red Star Youth Center
           </h1>
           <p className="mt-3 text-base text-white/90 sm:text-lg">
-            North Kottachery Charity — building a kinder, faster way for our community
+            North Kottachery Blood Bank — building a kinder, faster way for our community
             to find voluntary blood donors when every minute matters.
           </p>
         </div>
@@ -76,12 +76,12 @@ export function AboutPage() {
           </p>
         </div>
 
-        <div className="mt-8 grid gap-4 md:grid-cols-3">
+        <div className="mt-8 grid gap-4 md:grid-cols-2">
           <div className="rounded-2xl bg-surface p-5">
             <MapPin className="mb-3 h-5 w-5 text-brand" />
             <h3 className="font-bold text-ink">Visit</h3>
             <p className="mt-2 text-sm text-ink-muted">
-              North Kottachery, India
+              North Kottachery, Kanhangad, Kasarargod, Keralam
             </p>
           </div>
           <div className="rounded-2xl bg-surface p-5">
@@ -92,16 +92,6 @@ export function AboutPage() {
               className="mt-2 block text-sm font-medium text-ink-muted hover:text-brand"
             >
               +91 88880 00111
-            </a>
-          </div>
-          <div className="rounded-2xl bg-surface p-5">
-            <Mail className="mb-3 h-5 w-5 text-brand" />
-            <h3 className="font-bold text-ink">Email</h3>
-            <a
-              href="mailto:donors@redstaryouthcenter.org"
-              className="mt-2 block text-sm font-medium text-ink-muted hover:text-brand break-all"
-            >
-              donors@redstaryouthcenter.org
             </a>
           </div>
         </div>

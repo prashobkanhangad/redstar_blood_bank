@@ -1,3 +1,5 @@
+'use client'
+
 import {
   Accordion,
   AccordionContent,
@@ -24,7 +26,7 @@ const faqs = [
   },
   {
     q: 'Which areas does this directory cover?',
-    a: 'The directory focuses on North Kottachery and nearby villages and areas.',
+    a: 'The directory focuses on North Kottachery, Kanhangad, and nearby villages and areas.',
   },
 ]
 

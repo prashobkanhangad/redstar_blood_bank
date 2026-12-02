@@ -32,6 +32,16 @@ export interface DonorFilters {
   location: string
   availability: 'available' | 'all'
   sortBy: 'availability' | 'location' | 'name'
+  page?: number
+  limit?: number
+}
+
+export interface PaginatedDonors {
+  data: Donor[]
+  total: number
+  page: number
+  limit: number
+  hasMore: boolean
 }
 
 export interface DonorRegistrationInput {
@@ -41,8 +51,8 @@ export interface DonorRegistrationInput {
   village: string
   dateOfBirth: string
   gender: Gender | ''
-  lastDonation: string
-  available: boolean
+  lastDonation?: string
+  available?: boolean
   consent: boolean
 }
 

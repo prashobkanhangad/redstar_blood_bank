@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom'
+import Link from 'next/link'
 import { HeartHandshake, Search } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { StatisticsSection } from './StatisticsSection'
@@ -40,7 +40,7 @@ export function HeroSection({ stats }: HeroSectionProps) {
               size="lg"
               className="bg-white text-brand hover:bg-brand-light"
             >
-              <Link to="/donors">
+              <Link href="/donors">
                 <Search className="h-4 w-4" />
                 Find a Blood Donor
               </Link>
@@ -51,7 +51,7 @@ export function HeroSection({ stats }: HeroSectionProps) {
               variant="secondary"
               className="border-white/30 bg-transparent text-white hover:bg-white/15"
             >
-              <Link to="/register">
+              <Link href="/register">
                 <HeartHandshake className="h-4 w-4" />
                 Register as a Donor
               </Link>

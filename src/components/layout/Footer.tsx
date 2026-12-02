@@ -1,5 +1,5 @@
-import { Link } from 'react-router-dom'
-import { Droplets, Mail, MapPin, Phone } from 'lucide-react'
+import Link from 'next/link'
+import { Droplets, MapPin, Phone } from 'lucide-react'
 
 export function Footer() {
   return (
@@ -12,12 +12,12 @@ export function Footer() {
             </div>
             <div>
               <p className="text-sm font-bold text-ink">Red Star Youth Center</p>
-              <p className="text-xs text-ink-muted">North Kottachery Charity</p>
+              <p className="text-xs text-ink-muted">North Kottachery Blood Bank</p>
             </div>
           </div>
           <p className="text-sm leading-relaxed text-ink-muted">
             A community-driven blood donor network connecting voluntary donors
-            with people in need across North Kottachery.
+            with people in need across North Kottachery, Kanhangad.
           </p>
         </div>
 
@@ -25,17 +25,17 @@ export function Footer() {
           <p className="mb-3 text-sm font-bold text-ink">Quick Links</p>
           <ul className="space-y-2 text-sm text-ink-muted">
             <li>
-              <Link to="/donors" className="hover:text-brand">
+              <Link href="/donors" className="hover:text-brand">
                 Find Blood Donors
               </Link>
             </li>
             <li>
-              <Link to="/register" className="hover:text-brand">
+              <Link href="/register" className="hover:text-brand">
                 Become a Donor
               </Link>
             </li>
             <li>
-              <Link to="/about" className="hover:text-brand">
+              <Link href="/about" className="hover:text-brand">
                 About Us
               </Link>
             </li>
@@ -47,7 +47,7 @@ export function Footer() {
           <ul className="space-y-2.5 text-sm text-ink-muted">
             <li className="flex items-start gap-2">
               <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-brand" />
-              North Kottachery, India
+              North Kottachery, Kanhangad, Kasarargod, Keralam
             </li>
             <li className="flex items-center gap-2">
               <Phone className="h-4 w-4 shrink-0 text-brand" />
@@ -55,21 +55,12 @@ export function Footer() {
                 +91 88880 00111
               </a>
             </li>
-            <li className="flex items-center gap-2">
-              <Mail className="h-4 w-4 shrink-0 text-brand" />
-              <a
-                href="mailto:donors@redstaryouthcenter.org"
-                className="hover:text-brand"
-              >
-                donors@redstaryouthcenter.org
-              </a>
-            </li>
           </ul>
         </div>
       </div>
 
       <div className="border-t border-border px-4 py-4 text-center text-xs text-ink-muted">
-        © {new Date().getFullYear()} Red Star Youth Center – North Kottachery Charity.
+        © {new Date().getFullYear()} Red Star Youth Center – North Kottachery Blood Bank.
         Built for community blood donation awareness.
       </div>
     </footer>

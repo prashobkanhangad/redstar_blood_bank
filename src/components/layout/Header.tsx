@@ -1,5 +1,8 @@
+'use client'
+
 import { useState } from 'react'
-import { Link, NavLink } from 'react-router-dom'
+import Link from 'next/link'
+import { usePathname } from 'next/navigation'
 import { Droplets, Menu, X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
@@ -13,11 +16,18 @@ const navItems = [
 
 export function Header() {
   const [open, setOpen] = useState(false)
+  const pathname = usePathname()
+
+  function isActive(path: string) {
+    const current = pathname ?? '/'
+    if (path === '/') return current === '/'
+    return current.startsWith(path)
+  }
 
   return (
     <header className="sticky top-0 z-40 border-b border-border/80 bg-white/90 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:h-[4.25rem] sm:px-6">
-        <Link to="/" className="flex min-w-0 items-center gap-2.5" onClick={() => setOpen(false)}>
+        <Link href="/" className="flex min-w-0 items-center gap-2.5" onClick={() => setOpen(false)}>
           <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand text-white shadow-sm">
             <Droplets className="h-5 w-5" fill="currentColor" />
           </div>
@@ -26,34 +36,31 @@ export function Header() {
               Red Star Youth Center
             </p>
             <p className="text-[11px] font-medium text-ink-muted sm:text-xs">
-              North Kottachery Charity
+              North Kottachery Blood Bank
             </p>
           </div>
         </Link>
 
         <nav className="hidden items-center gap-1 lg:flex">
           {navItems.map((item) => (
-            <NavLink
+            <Link
               key={item.to}
-              to={item.to}
-              end={item.to === '/'}
-              className={({ isActive }) =>
-                cn(
-                  'rounded-lg px-3 py-2 text-sm font-medium transition-colors',
-                  isActive
-                    ? 'bg-brand-light text-brand-dark'
-                    : 'text-ink-muted hover:bg-slate-100 hover:text-ink'
-                )
-              }
+              href={item.to}
+              className={cn(
+                'rounded-lg px-3 py-2 text-sm font-medium transition-colors',
+                isActive(item.to)
+                  ? 'bg-brand-light text-brand-dark'
+                  : 'text-ink-muted hover:bg-slate-100 hover:text-ink'
+              )}
             >
               {item.label}
-            </NavLink>
+            </Link>
           ))}
         </nav>
 
         <div className="flex items-center gap-2">
           <Button asChild className="hidden sm:inline-flex" size="sm">
-            <Link to="/donors">Find Blood Donors</Link>
+            <Link href="/donors">Find Blood Donors</Link>
           </Button>
           <button
             type="button"
@@ -70,25 +77,22 @@ export function Header() {
         <div className="border-t border-border bg-white px-4 py-3 lg:hidden animate-fade-in">
           <nav className="flex flex-col gap-1">
             {navItems.map((item) => (
-              <NavLink
+              <Link
                 key={item.to}
-                to={item.to}
-                end={item.to === '/'}
+                href={item.to}
                 onClick={() => setOpen(false)}
-                className={({ isActive }) =>
-                  cn(
-                    'rounded-xl px-3 py-3 text-sm font-semibold',
-                    isActive
-                      ? 'bg-brand-light text-brand-dark'
-                      : 'text-ink hover:bg-slate-50'
-                  )
-                }
+                className={cn(
+                  'rounded-xl px-3 py-3 text-sm font-semibold',
+                  isActive(item.to)
+                    ? 'bg-brand-light text-brand-dark'
+                    : 'text-ink hover:bg-slate-50'
+                )}
               >
                 {item.label}
-              </NavLink>
+              </Link>
             ))}
             <Button asChild className="mt-2 w-full" onClick={() => setOpen(false)}>
-              <Link to="/donors">Find Blood Donors</Link>
+              <Link href="/donors">Find Blood Donors</Link>
             </Button>
           </nav>
         </div>

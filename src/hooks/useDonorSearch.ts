@@ -1,6 +1,8 @@
-import { useMemo, useState } from 'react'
-import { filterDonors } from '@/data/donors'
-import type { BloodGroup, DonorFilters } from '@/types/donor'
+'use client'
+
+import { useCallback, useEffect, useState } from 'react'
+import { getDonors } from '@/lib/api'
+import type { BloodGroup, Donor, DonorFilters } from '@/types/donor'
 
 const PAGE_SIZE = 6
 
@@ -20,16 +22,52 @@ export function useDonorSearch(initialBloodGroup?: BloodGroup | 'all') {
     ...defaultFilters,
     bloodGroup: initialBloodGroup ?? 'all',
   })
-  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE)
-  const [isSearching, setIsSearching] = useState(false)
+  const [results, setResults] = useState<Donor[]>([])
+  const [page, setPage] = useState(1)
+  const [total, setTotal] = useState(0)
+  const [hasMore, setHasMore] = useState(false)
+  const [isSearching, setIsSearching] = useState(true)
+  const [isLoadingMore, setIsLoadingMore] = useState(false)
 
-  const results = useMemo(
-    () => filterDonors(appliedFilters),
-    [appliedFilters]
+  const fetchPage = useCallback(
+    async (next: DonorFilters, pageNumber: number, append: boolean) => {
+      if (append) {
+        setIsLoadingMore(true)
+      } else {
+        setIsSearching(true)
+      }
+
+      try {
+        const response = await getDonors({
+          ...next,
+          page: pageNumber,
+          limit: PAGE_SIZE,
+        })
+
+        setResults((prev) =>
+          append ? [...prev, ...response.data] : response.data
+        )
+        setTotal(response.total)
+        setHasMore(response.hasMore)
+        setPage(response.page)
+      } catch {
+        if (!append) {
+          setResults([])
+          setTotal(0)
+          setHasMore(false)
+          setPage(1)
+        }
+      } finally {
+        setIsSearching(false)
+        setIsLoadingMore(false)
+      }
+    },
+    []
   )
 
-  const visibleResults = results.slice(0, visibleCount)
-  const hasMore = visibleCount < results.length
+  useEffect(() => {
+    void fetchPage(appliedFilters, 1, false)
+  }, [appliedFilters, fetchPage])
 
   function updateFilter<K extends keyof DonorFilters>(
     key: K,
@@ -38,54 +76,46 @@ export function useDonorSearch(initialBloodGroup?: BloodGroup | 'all') {
     setFilters((prev) => ({ ...prev, [key]: value }))
   }
 
-  function applyFilters(next: DonorFilters, withLoading = true) {
+  function applyFilters(next: DonorFilters) {
     setFilters(next)
-    if (withLoading) {
-      setIsSearching(true)
-      window.setTimeout(() => {
-        setAppliedFilters(next)
-        setVisibleCount(PAGE_SIZE)
-        setIsSearching(false)
-      }, 280)
-    } else {
-      setAppliedFilters(next)
-      setVisibleCount(PAGE_SIZE)
-    }
+    setAppliedFilters(next)
   }
 
   function search() {
-    applyFilters(filters, true)
+    applyFilters(filters)
   }
 
   function clearFilters() {
-    applyFilters(defaultFilters, false)
+    applyFilters(defaultFilters)
   }
 
   function loadMore() {
-    setVisibleCount((prev) => prev + PAGE_SIZE)
+    if (!hasMore || isLoadingMore || isSearching) return
+    void fetchPage(appliedFilters, page + 1, true)
   }
 
   function setBloodGroupAndSearch(group: BloodGroup | 'all') {
-    applyFilters({ ...filters, bloodGroup: group }, false)
+    applyFilters({ ...filters, bloodGroup: group })
   }
 
-  function patchAndSearch(patch: Partial<DonorFilters>, withLoading = false) {
-    applyFilters({ ...filters, ...patch }, withLoading)
+  function patchAndSearch(patch: Partial<DonorFilters>) {
+    applyFilters({ ...filters, ...patch })
   }
 
   return {
     filters,
     appliedFilters,
     results,
-    visibleResults,
+    visibleResults: results,
     hasMore,
     isSearching,
+    isLoadingMore,
     updateFilter,
     search,
     clearFilters,
     loadMore,
     setBloodGroupAndSearch,
     patchAndSearch,
-    total: results.length,
+    total,
   }
 }

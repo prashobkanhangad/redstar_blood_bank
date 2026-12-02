@@ -1,48 +1,49 @@
 # Red Star Blood Donor Directory
 
-A modern, mobile-first blood donor directory for **Red Star Youth Center – North Kottachery Charity**.
+Next.js frontend + Express API for **Red Star Youth Center – North Kottachery Blood Bank**.
 
 ## Stack
 
-- React + Vite + TypeScript
-- Tailwind CSS v4
-- shadcn-style UI primitives (Radix)
-- React Router
-- Lucide icons
-- Mock JSON donor data
+- **Frontend:** Next.js (App Router), TypeScript, Tailwind CSS, shadcn-style UI
+- **Backend:** Express API in `/backend`
+- Lucide icons, Sonner toasts
 
 ## Getting started
 
 ```bash
+# Install frontend + backend deps
 npm install
+npm install --prefix backend
+
+# Run Next.js (port 3000) + API (port 4000) together
 npm run dev
 ```
 
-Open the local URL shown in the terminal (typically `http://localhost:5173`).
+Or separately:
 
-## Scripts
+```bash
+npm run dev:web   # Next.js → http://localhost:3000
+npm run dev:api   # API     → http://localhost:4000
+```
 
-- `npm run dev` — start development server
-- `npm run build` — typecheck and production build
-- `npm run preview` — preview production build
+## API endpoints
 
-## Pages
+Base URL: `http://localhost:4000`
 
-- `/` — Homepage with blood group quick search
-- `/donors` — Searchable donor directory
-- `/register` — Donor registration form
-- `/about` — Organization overview
+| Method | Path | Description |
+|--------|------|-------------|
+| `GET` | `/api/health` | Health check |
+| `GET` | `/api/stats` | Community stats |
+| `GET` | `/api/blood-groups` | Donor counts per blood group |
+| `GET` | `/api/donors` | List/filter donors (`bloodGroup`, `location`, `availability`, `sortBy`) |
+| `GET` | `/api/donors/:id` | Donor by id |
+| `POST` | `/api/donors` | Register a donor |
 
 ## Project structure
 
 ```
-src/
-  components/   # UI, layout, and feature components
-  data/         # Mock donors JSON + helpers
-  hooks/        # Search state
-  pages/        # Route pages
-  types/        # Shared TypeScript types
-  lib/          # Utilities
+src/app/          # Next.js routes
+src/components/   # UI (unchanged design)
+src/lib/api.ts    # Frontend API client
+backend/          # Express REST API
 ```
-
-Ready for future backend API integration — swap `src/data/donors.ts` helpers for API calls without rewriting the UI.

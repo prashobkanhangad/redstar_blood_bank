@@ -1,3 +1,5 @@
+'use client'
+
 import { Calendar, MapPin, MessageCircle, Phone, User } from 'lucide-react'
 import {
   Dialog,
@@ -9,6 +11,7 @@ import {
 } from '@/components/ui/dialog'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
+import { trackTraffic } from '@/lib/api'
 import { formatDate, getCallUrl, getWhatsAppUrl } from '@/lib/utils'
 import type { Donor } from '@/types/donor'
 
@@ -47,7 +50,19 @@ export function DonorDetailsModal({
           </div>
           <div className="flex items-center gap-2 text-ink">
             <Phone className="h-4 w-4 text-brand" />
-            <a href={getCallUrl(donor.phone)} className="font-semibold hover:text-brand">
+            <a
+              href={getCallUrl(donor.phone)}
+              className="font-semibold hover:text-brand"
+              onClick={() =>
+                trackTraffic({
+                  type: 'call',
+                  donorId: donor.id,
+                  donorName: donor.name,
+                  phone: donor.phone,
+                  source: 'modal_phone',
+                })
+              }
+            >
               {donor.phone}
             </a>
           </div>
@@ -73,7 +88,18 @@ export function DonorDetailsModal({
 
         <DialogFooter className="sm:justify-stretch">
           <Button asChild className="w-full sm:flex-1">
-            <a href={getCallUrl(donor.phone)}>
+            <a
+              href={getCallUrl(donor.phone)}
+              onClick={() =>
+                trackTraffic({
+                  type: 'call',
+                  donorId: donor.id,
+                  donorName: donor.name,
+                  phone: donor.phone,
+                  source: 'modal',
+                })
+              }
+            >
               <Phone className="h-4 w-4" />
               Call Donor
             </a>
@@ -83,6 +109,15 @@ export function DonorDetailsModal({
               href={getWhatsAppUrl(donor.phone, donor.name)}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() =>
+                trackTraffic({
+                  type: 'whatsapp',
+                  donorId: donor.id,
+                  donorName: donor.name,
+                  phone: donor.phone,
+                  source: 'modal',
+                })
+              }
             >
               <MessageCircle className="h-4 w-4" />
               WhatsApp

@@ -1,5 +1,7 @@
+'use client'
+
 import { useEffect, useState } from 'react'
-import { useSearchParams } from 'react-router-dom'
+import { useSearchParams } from 'next/navigation'
 import { DonorCard } from '@/components/donors/DonorCard'
 import { DonorCardSkeleton } from '@/components/donors/DonorCardSkeleton'
 import { DonorDetailsModal } from '@/components/donors/DonorDetailsModal'
@@ -7,13 +9,13 @@ import { DonorSearchFilters } from '@/components/donors/DonorSearchFilters'
 import { EmptyDonorsState } from '@/components/donors/EmptyDonorsState'
 import { Button } from '@/components/ui/button'
 import { useDonorSearch } from '@/hooks/useDonorSearch'
-import { isValidBloodGroup } from '@/data/donors'
+import { isValidBloodGroup } from '@/lib/api'
 import type { Donor } from '@/types/donor'
 
 export function DonorsPage() {
-  const [searchParams] = useSearchParams()
-  const bloodParam = searchParams.get('bloodGroup')
-  const availabilityParam = searchParams.get('availability')
+  const searchParams = useSearchParams()
+  const bloodParam = searchParams?.get('bloodGroup') ?? null
+  const availabilityParam = searchParams?.get('availability') ?? null
 
   const initialGroup =
     bloodParam && isValidBloodGroup(bloodParam) ? bloodParam : 'all'
@@ -27,6 +29,7 @@ export function DonorsPage() {
     search,
     clearFilters,
     loadMore,
+    isLoadingMore,
     setBloodGroupAndSearch,
     patchAndSearch,
     total,
@@ -116,8 +119,12 @@ export function DonorsPage() {
 
               {hasMore && (
                 <div className="mt-6 flex justify-center">
-                  <Button variant="outline" onClick={loadMore}>
-                    Load More Donors
+                  <Button
+                    variant="outline"
+                    onClick={loadMore}
+                    disabled={isLoadingMore}
+                  >
+                    {isLoadingMore ? 'Loading…' : 'Load More Donors'}
                   </Button>
                 </div>
               )}

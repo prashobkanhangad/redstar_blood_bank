@@ -1,6 +1,9 @@
+'use client'
+
 import { MapPin, MessageCircle, Phone } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
+import { trackTraffic } from '@/lib/api'
 import { formatDate, getCallUrl, getWhatsAppUrl } from '@/lib/utils'
 import type { Donor } from '@/types/donor'
 
@@ -42,7 +45,18 @@ export function DonorCard({ donor, onViewDetails }: DonorCardProps) {
 
       <div className="mt-4 grid grid-cols-2 gap-2">
         <Button asChild variant="default" size="sm" className="w-full">
-          <a href={getCallUrl(donor.phone)}>
+          <a
+            href={getCallUrl(donor.phone)}
+            onClick={() =>
+              trackTraffic({
+                type: 'call',
+                donorId: donor.id,
+                donorName: donor.name,
+                phone: donor.phone,
+                source: 'card',
+              })
+            }
+          >
             <Phone className="h-4 w-4" />
             Call
           </a>
@@ -52,6 +66,15 @@ export function DonorCard({ donor, onViewDetails }: DonorCardProps) {
             href={getWhatsAppUrl(donor.phone, donor.name)}
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() =>
+              trackTraffic({
+                type: 'whatsapp',
+                donorId: donor.id,
+                donorName: donor.name,
+                phone: donor.phone,
+                source: 'card',
+              })
+            }
           >
             <MessageCircle className="h-4 w-4" />
             WhatsApp

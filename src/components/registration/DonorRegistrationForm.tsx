@@ -1,6 +1,9 @@
+'use client'
+
 import { useState, type FormEvent } from 'react'
 import { CheckCircle2 } from 'lucide-react'
 import { toast } from 'sonner'
+import { registerDonor } from '@/lib/api'
 import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
 import { Input } from '@/components/ui/input'
@@ -29,8 +32,6 @@ interface FormState {
   village: string
   dateOfBirth: string
   gender: Gender | ''
-  lastDonation: string
-  available: boolean
   consent: boolean
 }
 
@@ -41,8 +42,6 @@ const initialState: FormState = {
   village: '',
   dateOfBirth: '',
   gender: '',
-  lastDonation: '',
-  available: true,
   consent: false,
 }
 
@@ -90,7 +89,7 @@ export function DonorRegistrationForm() {
     return Object.keys(next).length === 0
   }
 
-  function handleSubmit(e: FormEvent) {
+  async function handleSubmit(e: FormEvent) {
     e.preventDefault()
     if (!validate()) {
       toast.error('Please fix the highlighted fields')
@@ -98,12 +97,26 @@ export function DonorRegistrationForm() {
     }
 
     setSubmitting(true)
-    window.setTimeout(() => {
-      setSubmitting(false)
+    try {
+      await registerDonor({
+        fullName: form.fullName,
+        mobile: form.mobile,
+        bloodGroup: form.bloodGroup as BloodGroup,
+        village: form.village,
+        dateOfBirth: form.dateOfBirth,
+        gender: form.gender,
+        consent: form.consent,
+      })
       setSuccessOpen(true)
       toast.success('Registration submitted successfully')
       setForm(initialState)
-    }, 700)
+    } catch (error) {
+      toast.error(
+        error instanceof Error ? error.message : 'Registration failed'
+      )
+    } finally {
+      setSubmitting(false)
+    }
   }
 
   return (
@@ -214,32 +227,6 @@ export function DonorRegistrationForm() {
             </Select>
           </div>
 
-          <div>
-            <Label htmlFor="lastDonation">Last Blood Donation (optional)</Label>
-            <Input
-              id="lastDonation"
-              type="date"
-              className="mt-2"
-              value={form.lastDonation}
-              onChange={(e) => setField('lastDonation', e.target.value)}
-            />
-          </div>
-
-          <div>
-            <Label>Availability</Label>
-            <Select
-              value={form.available ? 'yes' : 'no'}
-              onValueChange={(value) => setField('available', value === 'yes')}
-            >
-              <SelectTrigger className="mt-2">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="yes">Available to donate</SelectItem>
-                <SelectItem value="no">Not available right now</SelectItem>
-              </SelectContent>
-            </Select>
-          </div>
         </div>
 
         <div className="rounded-xl border border-border bg-surface p-4">
