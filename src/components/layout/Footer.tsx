@@ -51,17 +51,28 @@ export function Footer() {
             </li>
             <li className="flex items-center gap-2">
               <Phone className="h-4 w-4 shrink-0 text-brand" />
-              <a href="tel:+918888000111" className="hover:text-brand">
-                +91 88880 00111
+              <a href="tel:+917356420478" className="hover:text-brand">
+                +91 73564 20478
               </a>
             </li>
           </ul>
+          <p className="mt-3 pb-2 text-center text-xs text-ink-muted">
+            Built by{' '}
+            <a
+              href="https://www.techweo.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-ink hover:text-brand"
+            >
+              Techweo
+            </a>
+          </p>
         </div>
       </div>
 
       <div className="border-t border-border px-4 py-4 text-center text-xs text-ink-muted">
-        © {new Date().getFullYear()} Red Star Youth Center – North Kottachery Blood Bank.
-        Built for community blood donation awareness.
+        © {new Date().getFullYear()} Red Star Youth Center – North Kottachery
+        Blood Bank.
       </div>
     </footer>
   )

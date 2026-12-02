@@ -18,7 +18,7 @@ export function AboutPage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14">
+      <section className="mx-auto max-w-6xl px-4 pt-10 pb-0 sm:px-6 sm:pt-14">
         <div className="grid gap-6 lg:grid-cols-2">
           <div className="rounded-2xl border border-border bg-white p-6 shadow-sm">
             <h2 className="text-xl font-extrabold text-ink">Who we are</h2>
@@ -88,10 +88,10 @@ export function AboutPage() {
             <Phone className="mb-3 h-5 w-5 text-brand" />
             <h3 className="font-bold text-ink">Call</h3>
             <a
-              href="tel:+918888000111"
+              href="tel:+917356420478"
               className="mt-2 block text-sm font-medium text-ink-muted hover:text-brand"
             >
-              +91 88880 00111
+              +91 73564 20478
             </a>
           </div>
         </div>
