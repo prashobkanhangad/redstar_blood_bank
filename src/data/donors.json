@@ -1,0 +1,101 @@
+[
+  {
+    "id": "d001",
+    "name": "Ashwin",
+    "bloodGroup": "O+",
+    "location": "North Kottachery",
+    "area": "North Kottachery",
+    "phone": "8547103242",
+    "lastDonation": null,
+    "available": true,
+    "gender": "Male"
+  },
+  {
+    "id": "d002",
+    "name": "Shyam Bhaskar",
+    "bloodGroup": "B+",
+    "location": "North Kottachery",
+    "area": "North Kottachery",
+    "phone": "7736224368",
+    "lastDonation": null,
+    "available": true,
+    "gender": "Male"
+  },
+  {
+    "id": "d003",
+    "name": "Ranjith",
+    "bloodGroup": "B+",
+    "location": "North Kottachery",
+    "area": "North Kottachery",
+    "phone": "7907247367",
+    "lastDonation": null,
+    "available": true,
+    "gender": "Male"
+  },
+  {
+    "id": "d004",
+    "name": "Gokul",
+    "bloodGroup": "B+",
+    "location": "North Kottachery",
+    "area": "North Kottachery",
+    "phone": "7356420478",
+    "lastDonation": null,
+    "available": true,
+    "gender": "Male"
+  },
+  {
+    "id": "d005",
+    "name": "Vipilash",
+    "bloodGroup": "O+",
+    "location": "North Kottachery",
+    "area": "North Kottachery",
+    "phone": "9633822046",
+    "lastDonation": null,
+    "available": true,
+    "gender": "Male"
+  },
+  {
+    "id": "d006",
+    "name": "Vishnu",
+    "bloodGroup": "O-",
+    "location": "North Kottachery",
+    "area": "North Kottachery",
+    "phone": "9746633694",
+    "lastDonation": null,
+    "available": true,
+    "gender": "Male"
+  },
+  {
+    "id": "d007",
+    "name": "Nikhil",
+    "bloodGroup": "O+",
+    "location": "North Kottachery",
+    "area": "North Kottachery",
+    "phone": "9526884259",
+    "lastDonation": null,
+    "available": true,
+    "gender": "Male"
+  },
+  {
+    "id": "d008",
+    "name": "Amal Krishnan",
+    "bloodGroup": "A+",
+    "location": "North Kottachery",
+    "area": "North Kottachery",
+    "phone": "7025996690",
+    "lastDonation": null,
+    "available": true,
+    "gender": "Male"
+  },
+  {
+    "id": "d009",
+    "name": "Praveen",
+    "bloodGroup": "O+",
+    "location": "North Kottachery",
+    "area": "North Kottachery",
+    "phone": "9947600374",
+    "lastDonation": null,
+    "available": true,
+    "gender": "Male"
+  }
+]
