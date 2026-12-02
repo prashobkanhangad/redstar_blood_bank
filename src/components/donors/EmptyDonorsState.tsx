@@ -15,7 +15,7 @@ export function EmptyDonorsState({ onClear }: EmptyDonorsStateProps) {
       </div>
       <h3 className="text-lg font-bold text-ink">No donors found</h3>
       <p className="mt-2 max-w-sm text-sm text-ink-muted">
-        Try another blood group, broaden the location, or include all donors —
+        Try another blood group, broaden the location, or include all donors.
         not just those marked available.
       </p>
       <Button variant="outline" className="mt-5" onClick={onClear}>

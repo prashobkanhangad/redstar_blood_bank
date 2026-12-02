@@ -12,7 +12,7 @@ export function AboutPage() {
             Red Star Youth Center
           </h1>
           <p className="mt-3 text-base text-white/90 sm:text-lg">
-            North Kottachery Blood Bank — building a kinder, faster way for our community
+            North Kottachery Blood Bank: building a kinder, faster way for our community
             to find voluntary blood donors when every minute matters.
           </p>
         </div>
@@ -25,7 +25,7 @@ export function AboutPage() {
             <p className="mt-3 text-sm leading-relaxed text-ink-muted sm:text-base">
               Red Star Youth Center is a community charity based in North Kottachery.
               Through youth volunteers and local partners, we support social
-              welfare initiatives — including a blood donor directory that
+              welfare initiatives, including a blood donor directory that
               connects willing donors with people in urgent need.
             </p>
             <p className="mt-3 text-sm leading-relaxed text-ink-muted sm:text-base">
@@ -67,7 +67,7 @@ export function AboutPage() {
             Community blood donation initiative
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-ink-muted sm:text-base">
-            Blood cannot be manufactured — it must be given. Our initiative
+            Blood cannot be manufactured; it must be given. Our initiative
             encourages voluntary, unpaid donation, maintains a searchable
             directory of consenting donors, and raises awareness about safe
             donation practices. Whether you donate once a year or join as a

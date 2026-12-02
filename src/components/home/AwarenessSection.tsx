@@ -11,7 +11,7 @@ const points = [
     icon: Users,
     title: 'Built by volunteers',
     description:
-      'Red Star Youth Center connects willing donors with families who need blood — quickly and transparently.',
+      'Red Star Youth Center connects willing donors with families who need blood, quickly and transparently.',
   },
   {
     icon: ShieldCheck,

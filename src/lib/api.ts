@@ -90,7 +90,7 @@ export interface TrafficPayload {
   referrer?: string
 }
 
-/** Fire-and-forget traffic logging — never blocks UI. */
+/** Fire-and-forget traffic logging; never blocks UI. */
 export function trackTraffic(payload: TrafficPayload): void {
   if (typeof window === 'undefined') return
 
