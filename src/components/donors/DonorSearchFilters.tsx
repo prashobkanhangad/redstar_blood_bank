@@ -114,8 +114,8 @@ export function DonorSearchFilters({
           </SelectTrigger>
           <SelectContent>
             <SelectItem value="availability">Availability first</SelectItem>
-            <SelectItem value="location">Nearest location (A–Z)</SelectItem>
-            <SelectItem value="name">Name (A–Z)</SelectItem>
+            <SelectItem value="location">Location (A-Z)</SelectItem>
+            <SelectItem value="name">Name (A-Z)</SelectItem>
           </SelectContent>
         </Select>
       </div>

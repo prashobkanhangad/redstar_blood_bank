@@ -12,7 +12,7 @@ const donorSchema = new Schema(
     },
     location: { type: String, required: true, trim: true, index: true },
     area: { type: String, required: true, trim: true },
-    phone: { type: String, required: true, trim: true },
+    phone: { type: String, required: true, trim: true, unique: true },
     lastDonation: { type: String, default: null },
     available: { type: Boolean, default: true, index: true },
     gender: {

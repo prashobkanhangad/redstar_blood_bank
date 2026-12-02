@@ -6,9 +6,10 @@ import type { CommunityStats } from '@/types/donor'
 
 interface HeroSectionProps {
   stats: CommunityStats
+  loading?: boolean
 }
 
-export function HeroSection({ stats }: HeroSectionProps) {
+export function HeroSection({ stats, loading = false }: HeroSectionProps) {
   return (
     <section className="relative overflow-hidden bg-gradient-to-br from-brand via-brand to-brand-dark text-white">
       <div
@@ -59,7 +60,7 @@ export function HeroSection({ stats }: HeroSectionProps) {
           </div>
 
           <div className="mt-8">
-            <StatisticsSection stats={stats} />
+            <StatisticsSection stats={stats} loading={loading} />
           </div>
         </div>
 

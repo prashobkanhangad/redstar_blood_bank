@@ -3,6 +3,7 @@ import { z } from 'zod'
 import { validateBody } from '../middleware/validate.js'
 import {
   createDonor,
+  DuplicateDonorError,
   filterDonors,
   getBloodGroupStats,
   getCommunityStats,
@@ -10,6 +11,7 @@ import {
   isValidBloodGroup,
 } from '../services/donorService.js'
 import { BLOOD_GROUPS, type BloodGroup } from '../types/donor.js'
+import { calcAgeFromDob } from '../utils/age.js'
 
 const router = Router()
 
@@ -103,11 +105,8 @@ router.get('/donors/:id', async (req, res, next) => {
 
 router.post('/donors', validateBody(registerSchema), async (req, res, next) => {
   try {
-    const age =
-      (Date.now() - new Date(req.body.dateOfBirth).getTime()) /
-      (1000 * 60 * 60 * 24 * 365.25)
-
-    if (age < 18 || age > 65) {
+    const age = calcAgeFromDob(req.body.dateOfBirth)
+    if (age === undefined || age < 18 || age > 65) {
       return res.status(400).json({
         message: 'Donors should typically be between 18 and 65 years',
       })
@@ -119,6 +118,9 @@ router.post('/donors', validateBody(registerSchema), async (req, res, next) => {
       donor,
     })
   } catch (err) {
+    if (err instanceof DuplicateDonorError) {
+      return res.status(409).json({ message: err.message })
+    }
     next(err)
   }
 })

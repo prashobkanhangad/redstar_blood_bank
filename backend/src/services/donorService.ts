@@ -1,3 +1,4 @@
+import mongoose from 'mongoose'
 import { DonorModel } from '../models/Donor.js'
 import {
   BLOOD_GROUPS,
@@ -7,18 +8,11 @@ import {
   type DonorRegistrationInput,
   type PaginatedDonors,
 } from '../types/donor.js'
+import { calcAgeFromDob, escapeRegExp } from '../utils/age.js'
 
 const DEFAULT_PAGE = 1
 const DEFAULT_LIMIT = 6
 const MAX_LIMIT = 50
-
-function calcAge(dateOfBirth: string): number | undefined {
-  const dob = new Date(dateOfBirth)
-  if (Number.isNaN(dob.getTime())) return undefined
-  return Math.floor(
-    (Date.now() - dob.getTime()) / (1000 * 60 * 60 * 24 * 365.25)
-  )
-}
 
 function toDonor(doc: InstanceType<typeof DonorModel>): Donor {
   return doc.toJSON() as unknown as Donor
@@ -40,9 +34,10 @@ function buildQuery(filters: DonorFilters = {}) {
   }
 
   if (location) {
+    const safe = escapeRegExp(location)
     query.$or = [
-      { location: { $regex: location, $options: 'i' } },
-      { area: { $regex: location, $options: 'i' } },
+      { location: { $regex: safe, $options: 'i' } },
+      { area: { $regex: safe, $options: 'i' } },
     ]
   }
 
@@ -130,23 +125,40 @@ export async function getBloodGroupStats() {
   }))
 }
 
+export class DuplicateDonorError extends Error {
+  constructor() {
+    super('A donor with this mobile number is already registered')
+    this.name = 'DuplicateDonorError'
+  }
+}
+
 export async function createDonor(
   input: DonorRegistrationInput
 ): Promise<Donor> {
-  const doc = await DonorModel.create({
-    name: input.fullName.trim(),
-    bloodGroup: input.bloodGroup,
-    location: input.village.trim(),
-    area: 'Kanhangad',
-    phone: input.mobile.trim(),
-    lastDonation: input.lastDonation?.trim() || null,
-    available: input.available ?? true,
-    gender: input.gender || undefined,
-    age: calcAge(input.dateOfBirth),
-    dateOfBirth: input.dateOfBirth,
-  })
+  try {
+    const doc = await DonorModel.create({
+      name: input.fullName.trim(),
+      bloodGroup: input.bloodGroup,
+      location: input.village.trim(),
+      area: 'Kanhangad',
+      phone: input.mobile.trim(),
+      lastDonation: input.lastDonation?.trim() || null,
+      available: input.available ?? true,
+      gender: input.gender || undefined,
+      age: calcAgeFromDob(input.dateOfBirth),
+      dateOfBirth: input.dateOfBirth,
+    })
 
-  return toDonor(doc)
+    return toDonor(doc)
+  } catch (err) {
+    if (
+      err instanceof mongoose.mongo.MongoServerError &&
+      err.code === 11000
+    ) {
+      throw new DuplicateDonorError()
+    }
+    throw err
+  }
 }
 
 export function isValidBloodGroup(value: string): value is BloodGroup {

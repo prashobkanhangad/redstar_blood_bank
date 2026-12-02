@@ -3,6 +3,7 @@
 import { useState, type FormEvent } from 'react'
 import { CheckCircle2 } from 'lucide-react'
 import { toast } from 'sonner'
+import { calcAgeFromDob } from '@/lib/age'
 import { registerDonor } from '@/lib/api'
 import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
@@ -74,10 +75,8 @@ export function DonorRegistrationForm() {
     if (!form.dateOfBirth) {
       next.dateOfBirth = 'Date of birth is required'
     } else {
-      const dob = new Date(form.dateOfBirth)
-      const age =
-        (Date.now() - dob.getTime()) / (1000 * 60 * 60 * 24 * 365.25)
-      if (age < 18 || age > 65) {
+      const age = calcAgeFromDob(form.dateOfBirth)
+      if (age === undefined || age < 18 || age > 65) {
         next.dateOfBirth = 'Donors should typically be between 18 and 65 years'
       }
     }

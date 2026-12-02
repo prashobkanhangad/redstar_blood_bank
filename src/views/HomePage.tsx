@@ -6,6 +6,7 @@ import { BloodGroupGrid } from '@/components/home/BloodGroupGrid'
 import { FAQSection } from '@/components/home/FAQSection'
 import { HeroSection } from '@/components/home/HeroSection'
 import { getBloodGroupStats, getCommunityStats } from '@/lib/api'
+import { BLOOD_GROUPS } from '@/types/donor'
 import type { BloodGroupStat, CommunityStats } from '@/types/donor'
 
 const emptyStats: CommunityStats = {
@@ -14,9 +15,16 @@ const emptyStats: CommunityStats = {
   areasCovered: 0,
 }
 
+const fallbackGroups: BloodGroupStat[] = BLOOD_GROUPS.map((group) => ({
+  group,
+  count: 0,
+}))
+
 export function HomePage() {
   const [stats, setStats] = useState<CommunityStats>(emptyStats)
-  const [bloodGroupStats, setBloodGroupStats] = useState<BloodGroupStat[]>([])
+  const [bloodGroupStats, setBloodGroupStats] =
+    useState<BloodGroupStat[]>(fallbackGroups)
+  const [statsLoading, setStatsLoading] = useState(true)
 
   useEffect(() => {
     let cancelled = false
@@ -34,8 +42,10 @@ export function HomePage() {
       } catch {
         if (!cancelled) {
           setStats(emptyStats)
-          setBloodGroupStats([])
+          setBloodGroupStats(fallbackGroups)
         }
+      } finally {
+        if (!cancelled) setStatsLoading(false)
       }
     }
 
@@ -47,7 +57,7 @@ export function HomePage() {
 
   return (
     <>
-      <HeroSection stats={stats} />
+      <HeroSection stats={stats} loading={statsLoading} />
       <BloodGroupGrid stats={bloodGroupStats} />
       <AwarenessSection />
       <FAQSection />
