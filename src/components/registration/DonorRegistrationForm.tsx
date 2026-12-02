@@ -3,7 +3,6 @@
 import { useState, type FormEvent } from 'react'
 import { CheckCircle2 } from 'lucide-react'
 import { toast } from 'sonner'
-import { calcAgeFromDob } from '@/lib/age'
 import { registerDonor } from '@/lib/api'
 import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
@@ -31,7 +30,6 @@ interface FormState {
   mobile: string
   bloodGroup: BloodGroup | ''
   village: string
-  dateOfBirth: string
   gender: Gender | ''
   consent: boolean
 }
@@ -41,7 +39,6 @@ const initialState: FormState = {
   mobile: '',
   bloodGroup: '',
   village: '',
-  dateOfBirth: '',
   gender: '',
   consent: false,
 }
@@ -72,14 +69,6 @@ export function DonorRegistrationForm() {
     if (!form.village.trim()) {
       next.village = 'Enter your village or area'
     }
-    if (!form.dateOfBirth) {
-      next.dateOfBirth = 'Date of birth is required'
-    } else {
-      const age = calcAgeFromDob(form.dateOfBirth)
-      if (age === undefined || age < 18 || age > 65) {
-        next.dateOfBirth = 'Donors should typically be between 18 and 65 years'
-      }
-    }
     if (!form.consent) {
       next.consent = 'Consent is required to share your contact details'
     }
@@ -102,7 +91,6 @@ export function DonorRegistrationForm() {
         mobile: form.mobile,
         bloodGroup: form.bloodGroup as BloodGroup,
         village: form.village,
-        dateOfBirth: form.dateOfBirth,
         gender: form.gender,
         consent: form.consent,
       })
@@ -191,20 +179,6 @@ export function DonorRegistrationForm() {
             />
             {errors.village && (
               <p className="mt-1 text-xs text-brand">{errors.village}</p>
-            )}
-          </div>
-
-          <div>
-            <Label htmlFor="dob">Date of Birth *</Label>
-            <Input
-              id="dob"
-              type="date"
-              className="mt-2"
-              value={form.dateOfBirth}
-              onChange={(e) => setField('dateOfBirth', e.target.value)}
-            />
-            {errors.dateOfBirth && (
-              <p className="mt-1 text-xs text-brand">{errors.dateOfBirth}</p>
             )}
           </div>
 

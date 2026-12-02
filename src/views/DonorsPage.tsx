@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { useSearchParams } from 'next/navigation'
+import { usePathname, useRouter, useSearchParams } from 'next/navigation'
 import { DonorCard } from '@/components/donors/DonorCard'
 import { DonorCardSkeleton } from '@/components/donors/DonorCardSkeleton'
 import { DonorDetailsModal } from '@/components/donors/DonorDetailsModal'
@@ -12,7 +12,13 @@ import { useDonorSearch } from '@/hooks/useDonorSearch'
 import { isValidBloodGroup } from '@/lib/api'
 import type { Donor, DonorFilters } from '@/types/donor'
 
+function urlSyncKey(blood: string | null, availability: string | null) {
+  return `${blood ?? ''}|${availability ?? ''}`
+}
+
 export function DonorsPage() {
+  const router = useRouter()
+  const pathname = usePathname()
   const searchParams = useSearchParams()
   const bloodParam = searchParams?.get('bloodGroup') ?? null
   const availabilityParam = searchParams?.get('availability') ?? null
@@ -30,11 +36,9 @@ export function DonorsPage() {
 
   const {
     filters,
-    appliedFilters,
     visibleResults,
     hasMore,
     isSearching,
-    updateFilter,
     search,
     clearFilters,
     loadMore,
@@ -44,33 +48,69 @@ export function DonorsPage() {
     total,
   } = useDonorSearch(initialFilters)
 
-  const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false)
   const [selectedDonor, setSelectedDonor] = useState<Donor | null>(null)
   const [detailsOpen, setDetailsOpen] = useState(false)
   const skipUrlSync = useRef(true)
+  const lastSyncedUrl = useRef(urlSyncKey(bloodParam, availabilityParam))
 
   useEffect(() => {
+    const key = urlSyncKey(bloodParam, availabilityParam)
+
     if (skipUrlSync.current) {
       skipUrlSync.current = false
+      lastSyncedUrl.current = key
       return
     }
 
-    const patch: Partial<DonorFilters> = {}
-    if (bloodParam && isValidBloodGroup(bloodParam)) {
-      if (appliedFilters.bloodGroup !== bloodParam) {
-        patch.bloodGroup = bloodParam
-      }
+    if (lastSyncedUrl.current === key) return
+    lastSyncedUrl.current = key
+
+    const patch: Partial<DonorFilters> = {
+      bloodGroup:
+        bloodParam && isValidBloodGroup(bloodParam) ? bloodParam : 'all',
     }
     if (availabilityParam === 'available' || availabilityParam === 'all') {
-      if (appliedFilters.availability !== availabilityParam) {
-        patch.availability = availabilityParam
+      patch.availability = availabilityParam
+    }
+
+    patchAndSearch(patch)
+  }, [bloodParam, availabilityParam, patchAndSearch])
+
+  function replaceDonorQuery(next: {
+    bloodGroup?: DonorFilters['bloodGroup']
+    clearAvailability?: boolean
+  }) {
+    const params = new URLSearchParams(searchParams?.toString() ?? '')
+
+    if (next.bloodGroup !== undefined) {
+      if (next.bloodGroup === 'all') {
+        params.delete('bloodGroup')
+      } else {
+        params.set('bloodGroup', next.bloodGroup)
       }
     }
 
-    if (Object.keys(patch).length > 0) {
-      patchAndSearch(patch)
+    if (next.clearAvailability) {
+      params.delete('availability')
     }
-  }, [bloodParam, availabilityParam, appliedFilters, patchAndSearch])
+
+    const nextBlood = params.get('bloodGroup')
+    const nextAvailability = params.get('availability')
+    lastSyncedUrl.current = urlSyncKey(nextBlood, nextAvailability)
+
+    const qs = params.toString()
+    router.replace(qs ? `${pathname}?${qs}` : pathname, { scroll: false })
+  }
+
+  function selectBloodGroup(bloodGroup: DonorFilters['bloodGroup']) {
+    patchAndSearch({ bloodGroup })
+    replaceDonorQuery({ bloodGroup })
+  }
+
+  function handleClearFilters() {
+    clearFilters()
+    replaceDonorQuery({ bloodGroup: 'all', clearAvailability: true })
+  }
 
   function openDetails(donor: Donor) {
     setSelectedDonor(donor)
@@ -87,8 +127,8 @@ export function DonorsPage() {
           Find Blood Donors
         </h1>
         <p className="mt-2 text-sm text-ink-muted sm:text-base">
-          Filter by blood group and location across North Kottachery. Call or WhatsApp
-          donors directly.
+          Filter by blood group across North Kottachery. Call or WhatsApp donors
+          directly.
         </p>
       </div>
 
@@ -96,11 +136,7 @@ export function DonorsPage() {
         <aside className="lg:sticky lg:top-24 lg:self-start">
           <DonorSearchFilters
             filters={filters}
-            onChange={updateFilter}
-            onSearch={search}
-            onClear={clearFilters}
-            mobileOpen={mobileFiltersOpen}
-            onMobileOpenChange={setMobileFiltersOpen}
+            onSelectBloodGroup={selectBloodGroup}
           />
         </aside>
 
@@ -133,7 +169,7 @@ export function DonorsPage() {
               </Button>
             </div>
           ) : total === 0 ? (
-            <EmptyDonorsState onClear={clearFilters} />
+            <EmptyDonorsState onClear={handleClearFilters} />
           ) : (
             <>
               <div className="grid gap-4 md:grid-cols-2">

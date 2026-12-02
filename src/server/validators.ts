@@ -10,7 +10,6 @@ export const registerSchema = z.object({
     .regex(/^[6-9]\d{9}$/, 'Enter a valid 10-digit Indian mobile number'),
   bloodGroup: z.enum(BLOOD_GROUPS),
   village: z.string().trim().min(2, 'Village / area is required'),
-  dateOfBirth: z.string().min(1, 'Date of birth is required'),
   gender: z
     .enum(['Male', 'Female', 'Other', 'Prefer not to say', ''])
     .optional(),

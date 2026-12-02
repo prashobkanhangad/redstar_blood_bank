@@ -49,7 +49,6 @@ export interface DonorRegistrationInput {
   mobile: string
   bloodGroup: BloodGroup
   village: string
-  dateOfBirth: string
   gender?: Gender | ''
   lastDonation?: string
   available?: boolean

@@ -21,7 +21,6 @@ const donorSchema = new Schema(
     },
     age: { type: Number },
     notes: { type: String, trim: true },
-    dateOfBirth: { type: String },
   },
   {
     timestamps: true,
@@ -31,7 +30,6 @@ const donorSchema = new Schema(
         const id = String(ret._id)
         delete ret._id
         delete ret.__v
-        delete ret.dateOfBirth
         delete ret.createdAt
         delete ret.updatedAt
         ret.id = id

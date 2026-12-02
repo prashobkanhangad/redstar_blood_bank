@@ -1,6 +1,6 @@
 import mongoose from 'mongoose'
-import { calcAgeFromDob, escapeRegExp } from '@/lib/age'
 import { DonorModel } from '@/models/Donor'
+import { escapeRegExp } from '@/lib/utils'
 import {
   BLOOD_GROUPS,
   type BloodGroup,
@@ -140,8 +140,6 @@ export async function createDonor(
       lastDonation: input.lastDonation?.trim() || null,
       available: input.available ?? true,
       gender: input.gender || undefined,
-      age: calcAgeFromDob(input.dateOfBirth),
-      dateOfBirth: input.dateOfBirth,
     })
 
     return toDonor(doc)

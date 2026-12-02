@@ -9,7 +9,7 @@ const PAGE_SIZE = 6
 export const defaultDonorFilters: DonorFilters = {
   bloodGroup: 'all',
   location: '',
-  availability: 'available',
+  availability: 'all',
   sortBy: 'availability',
 }
 
@@ -109,11 +109,10 @@ export function useDonorSearch(initialFilters?: Partial<DonorFilters>) {
     void fetchPage(appliedFilters, page + 1, true)
   }
 
-  function patchAndSearch(patch: Partial<DonorFilters>) {
-    const next = { ...filters, ...patch }
-    setFilters(next)
-    setAppliedFilters(next)
-  }
+  const patchAndSearch = useCallback((patch: Partial<DonorFilters>) => {
+    setFilters((prev) => ({ ...prev, ...patch }))
+    setAppliedFilters((prev) => ({ ...prev, ...patch }))
+  }, [])
 
   return {
     filters,

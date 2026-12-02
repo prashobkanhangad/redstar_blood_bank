@@ -1,5 +1,4 @@
 import { NextResponse } from 'next/server'
-import { calcAgeFromDob } from '@/lib/age'
 import { connectDB } from '@/lib/db'
 import {
   createDonor,
@@ -73,14 +72,6 @@ export async function POST(request: Request) {
           message: 'Validation failed',
           errors: parsed.error.flatten().fieldErrors,
         },
-        { status: 400 }
-      )
-    }
-
-    const age = calcAgeFromDob(parsed.data.dateOfBirth)
-    if (age === undefined || age < 18 || age > 65) {
-      return NextResponse.json(
-        { message: 'Donors should typically be between 18 and 65 years' },
         { status: 400 }
       )
     }

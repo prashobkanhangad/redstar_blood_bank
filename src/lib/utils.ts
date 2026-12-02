@@ -5,6 +5,10 @@ export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs))
 }
 
+export function escapeRegExp(value: string): string {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+}
+
 export function formatDate(dateStr: string | null | undefined): string {
   if (!dateStr) return 'Not recorded'
   const date = new Date(dateStr)
