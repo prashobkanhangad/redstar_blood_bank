@@ -110,11 +110,9 @@ export function useDonorSearch(initialFilters?: Partial<DonorFilters>) {
   }
 
   function patchAndSearch(patch: Partial<DonorFilters>) {
-    setFilters((prev) => {
-      const next = { ...prev, ...patch }
-      setAppliedFilters(next)
-      return next
-    })
+    const next = { ...filters, ...patch }
+    setFilters(next)
+    setAppliedFilters(next)
   }
 
   return {

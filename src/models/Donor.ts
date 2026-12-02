@@ -1,5 +1,5 @@
-import { Schema, model, type InferSchemaType } from 'mongoose'
-import { BLOOD_GROUPS } from '../types/donor.js'
+import { Schema, model, models, type InferSchemaType, type Model } from 'mongoose'
+import { BLOOD_GROUPS } from '@/types/donor'
 
 const donorSchema = new Schema(
   {
@@ -48,4 +48,6 @@ export type DonorDocument = InferSchemaType<typeof donorSchema> & {
   _id: Schema.Types.ObjectId
 }
 
-export const DonorModel = model('Donor', donorSchema)
+export const DonorModel =
+  (models.Donor as Model<DonorDocument>) ||
+  model<DonorDocument>('Donor', donorSchema)

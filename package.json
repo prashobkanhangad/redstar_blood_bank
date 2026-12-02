@@ -3,12 +3,11 @@
   "private": true,
   "version": "0.1.0",
   "scripts": {
-    "dev": "concurrently -n web,api -c red,blue \"next dev\" \"npm run dev --prefix backend\"",
-    "dev:web": "next dev",
-    "dev:api": "npm run dev --prefix backend",
+    "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "seed": "tsx scripts/seed-donors.ts"
   },
   "dependencies": {
     "@radix-ui/react-accordion": "^1.3.1",
@@ -21,20 +20,22 @@
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "lucide-react": "^1.86.0",
+    "mongoose": "^9.13.1",
     "next": "^16.0.6",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "sonner": "^2.0.8",
-    "tailwind-merge": "^3.7.3"
+    "tailwind-merge": "^3.7.3",
+    "zod": "^3.25.76"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.3.5",
     "@types/node": "^26.6.6",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
-    "concurrently": "^9.2.5",
     "postcss": "^8.5.6",
     "tailwindcss": "^4.3.5",
+    "tsx": "^4.23.15",
     "typescript": "~7.0.2"
   }
 }

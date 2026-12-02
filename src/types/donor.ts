@@ -50,7 +50,7 @@ export interface DonorRegistrationInput {
   bloodGroup: BloodGroup
   village: string
   dateOfBirth: string
-  gender: Gender | ''
+  gender?: Gender | ''
   lastDonation?: string
   available?: boolean
   consent: boolean

@@ -1,21 +1,18 @@
-import 'dotenv/config'
 import { readFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { loadEnvConfig } from '@next/env'
 import mongoose from 'mongoose'
-import { connectDB } from './config/db.js'
-import { DonorModel } from './models/Donor.js'
-import type { Donor } from './types/donor.js'
+import { connectDB } from '../src/lib/db'
+import { DonorModel } from '../src/models/Donor'
+import type { Donor } from '../src/types/donor'
+
+loadEnvConfig(process.cwd())
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
 
 async function seed() {
-  const uri = process.env.MONGODB_URI
-  if (!uri) {
-    throw new Error('MONGODB_URI is not set')
-  }
-
-  await connectDB(uri)
+  await connectDB()
 
   const count = await DonorModel.countDocuments()
   if (count > 0) {
@@ -24,9 +21,8 @@ async function seed() {
     return
   }
 
-  const raw = readFileSync(join(__dirname, 'data/donors.json'), 'utf-8')
+  const raw = readFileSync(join(__dirname, 'donors.seed.json'), 'utf-8')
   const donors = JSON.parse(raw) as Array<Omit<Donor, 'id'> & { id?: string }>
-
   const docs = donors.map(({ id: _id, ...rest }) => rest)
   const result = await DonorModel.insertMany(docs)
 

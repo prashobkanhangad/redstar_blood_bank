@@ -1,49 +1,53 @@
 # Red Star Blood Donor Directory
 
-Next.js frontend + Express API for **Red Star Youth Center – North Kottachery Blood Bank**.
+Next.js app (UI + API) for **Red Star Youth Center – North Kottachery Blood Bank**.
 
 ## Stack
 
-- **Frontend:** Next.js (App Router), TypeScript, Tailwind CSS, shadcn-style UI
-- **Backend:** Express API in `/backend`
-- Lucide icons, Sonner toasts
+- **Next.js** App Router (pages + `/api` route handlers)
+- **MongoDB Atlas** via Mongoose
+- TypeScript, Tailwind CSS, Zod
 
 ## Getting started
 
 ```bash
-# Install frontend + backend deps
 npm install
-npm install --prefix backend
 
-# Run Next.js (port 3000) + API (port 4000) together
+# Create .env.local with MONGODB_URI (see .env.example)
 npm run dev
 ```
 
-Or separately:
+App: http://localhost:3000  
+API: http://localhost:3000/api/...
+
+Seed donors (only if DB is empty):
 
 ```bash
-npm run dev:web   # Next.js → http://localhost:3000
-npm run dev:api   # API     → http://localhost:4000
+npm run seed
 ```
 
 ## API endpoints
-
-Base URL: `http://localhost:4000`
 
 | Method | Path | Description |
 |--------|------|-------------|
 | `GET` | `/api/health` | Health check |
 | `GET` | `/api/stats` | Community stats |
 | `GET` | `/api/blood-groups` | Donor counts per blood group |
-| `GET` | `/api/donors` | List/filter donors (`bloodGroup`, `location`, `availability`, `sortBy`) |
+| `GET` | `/api/donors` | List/filter donors |
 | `GET` | `/api/donors/:id` | Donor by id |
 | `POST` | `/api/donors` | Register a donor |
+| `POST` | `/api/traffic` | Track page/call/whatsapp |
 
-## Project structure
+## Deploy on Vercel (one project)
 
-```
-src/app/          # Next.js routes
-src/components/   # UI (unchanged design)
-src/lib/api.ts    # Frontend API client
-backend/          # Express REST API
-```
+1. Import this GitHub repo (root directory = `.`)
+2. Add env var:
+
+| Name | Value |
+|------|--------|
+| `MONGODB_URI` | Atlas URI (`.../redstar?retryWrites=true&w=majority`) |
+
+3. Deploy
+
+No separate backend project. No CORS needed (same origin).  
+In Atlas **Network Access**, allow `0.0.0.0/0`.

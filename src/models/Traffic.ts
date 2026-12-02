@@ -1,4 +1,4 @@
-import { Schema, model } from 'mongoose'
+import { Schema, model, models, type Model } from 'mongoose'
 
 export const TRAFFIC_TYPES = ['page_view', 'call', 'whatsapp'] as const
 
@@ -28,4 +28,5 @@ const trafficSchema = new Schema(
 trafficSchema.index({ createdAt: -1 })
 trafficSchema.index({ type: 1, createdAt: -1 })
 
-export const TrafficModel = model('Traffic', trafficSchema)
+export const TrafficModel =
+  (models.Traffic as Model<unknown>) || model('Traffic', trafficSchema)

@@ -1,5 +1,6 @@
 import mongoose from 'mongoose'
-import { DonorModel } from '../models/Donor.js'
+import { calcAgeFromDob, escapeRegExp } from '@/lib/age'
+import { DonorModel } from '@/models/Donor'
 import {
   BLOOD_GROUPS,
   type BloodGroup,
@@ -7,8 +8,7 @@ import {
   type DonorFilters,
   type DonorRegistrationInput,
   type PaginatedDonors,
-} from '../types/donor.js'
-import { calcAgeFromDob, escapeRegExp } from '../utils/age.js'
+} from '@/types/donor'
 
 const DEFAULT_PAGE = 1
 const DEFAULT_LIMIT = 6
@@ -18,7 +18,7 @@ function toDonor(doc: InstanceType<typeof DonorModel>): Donor {
   return doc.toJSON() as unknown as Donor
 }
 
-function buildQuery(filters: DonorFilters = {}) {
+function buildQuery(filters: Partial<DonorFilters> = {}) {
   const bloodGroup = filters.bloodGroup ?? 'all'
   const availability = filters.availability ?? 'all'
   const location = filters.location?.trim() ?? ''
@@ -58,11 +58,6 @@ function buildSort(
   }
 }
 
-export async function getAllDonors(): Promise<Donor[]> {
-  const docs = await DonorModel.find().sort({ available: -1, name: 1 }).exec()
-  return docs.map(toDonor)
-}
-
 export async function getDonorById(id: string): Promise<Donor | null> {
   if (!id.match(/^[a-f\d]{24}$/i)) return null
   const doc = await DonorModel.findById(id).exec()
@@ -70,7 +65,7 @@ export async function getDonorById(id: string): Promise<Donor | null> {
 }
 
 export async function filterDonors(
-  filters: DonorFilters = {}
+  filters: Partial<DonorFilters> = {}
 ): Promise<PaginatedDonors> {
   const page = Math.max(1, Number(filters.page) || DEFAULT_PAGE)
   const limit = Math.min(
